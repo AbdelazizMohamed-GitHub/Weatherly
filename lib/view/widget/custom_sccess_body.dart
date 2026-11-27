@@ -22,64 +22,79 @@ class CustomSccessBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final content = Container(
+      width: double.infinity,
+      alignment: Alignment.topCenter,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color.fromARGB(179, 243, 238, 238), // Lighter blue (sky blue)
+            AppColor.sColor, // Darker blue (ocean blue)
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: Column(
+        children: [
+          const SizedBox(
+            height: 20,
+          ),
+          if (isHome) const CustomNoInternetBanner(),
+          CustomHeader(
+            weather: weather,
+            isHome: isHome,
+          ),
+          Expanded(
+            flex: 2,
+            child: CustomSweperList(weather: weather),
+          ),
+          Expanded(
+            flex: 1,
+            child: Container(
+              margin: const EdgeInsets.all(20),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: CustomWetherDetails(weather: weather),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: CustomShowNextDays(weather: weather),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Expanded(flex: 2, child: CustomHourDetails(weather: weather)),
+          const SizedBox(
+            height: 20,
+          ),
+        ],
+      ),
+    );
+
+    if (!isHome) return content;
+
     return RefreshIndicator(
-      onRefresh: () async {
-        return await context
+      onRefresh: () {
+        return context
             .read<CurrentWeatherCubit>()
             .getWeatherForCurrentLocation();
       },
-      child: Container(
-        width: double.infinity,
-        alignment: Alignment.topCenter,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color.fromARGB(179, 243, 238, 238), // Lighter blue (sky blue)
-              AppColor.sColor, // Darker blue (ocean blue)
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
-        child: Column(
-          children: [
-            const SizedBox(
-              height: 20,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: SizedBox(
+              height: constraints.maxHeight,
+              width: constraints.maxWidth,
+              child: content,
             ),
-            if (isHome) const CustomNoInternetBanner(),
-            CustomHeader(
-              weather: weather,
-              isHome: isHome,
-            ),
-            Expanded(
-              flex: 2,
-              child: CustomSweperList(weather: weather),
-            ),
-            Expanded(
-              flex: 1,
-              child: Container(
-                margin: const EdgeInsets.all(20),
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: CustomWetherDetails(weather: weather),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: CustomShowNextDays(weather: weather),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            Expanded(flex: 2, child: CustomHourDetails(weather: weather)),
-            const SizedBox(
-              height: 20,
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

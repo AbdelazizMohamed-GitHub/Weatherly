@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
-import 'package:weatherly/view/days_screen.dart';
+import 'package:weatherly/view/screen/days_screen.dart';
 
 class CustomShowNextDays extends StatelessWidget {
   const CustomShowNextDays({

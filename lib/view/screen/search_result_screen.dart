@@ -1,9 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weatherly/core/service/setuplocator.dart';
 
 import 'package:weatherly/core/service/weather_service.dart';
-import 'package:weatherly/core/utils/funtion.dart';
 import 'package:weatherly/cubits/city_weather_cubit/city_weather_cubit.dart';
 import 'package:weatherly/view/widget/custom_error_widget.dart';
 import 'package:weatherly/view/widget/custom_loading.dart';

@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weatherly/core/utils/app_color.dart';
-import 'package:weatherly/cubits/city_weather_cubit/city_weather_cubit.dart';
 import 'package:weatherly/view/widget/custom_back_button.dart';
 import 'package:weatherly/view/widget/custom_text_form.dart';
 
-class CustomSearch extends StatefulWidget {
-  const CustomSearch({super.key, required this.onChanged});
-  final ValueChanged<String> onChanged;
-  @override
-  State<CustomSearch> createState() => _CustomSearchState();
-}
+class CustomSearch extends StatelessWidget {
+  const CustomSearch({
+    super.key,
+    required this.controller,
+    required this.onChanged,
+    required this.onSubmitted,
+  });
 
-class _CustomSearchState extends State<CustomSearch> {
-  String city = '';
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final ValueChanged<String> onSubmitted;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -23,44 +24,32 @@ class _CustomSearchState extends State<CustomSearch> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomBackButton(
-              onPressed: () {
-                FocusScope.of(context).unfocus();
-                Navigator.pop(context);
-              },
-              size: 24),
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              Navigator.pop(context);
+            },
+            size: 24,
+          ),
           Expanded(
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: CustomTextForm(
-                onFieldSubmitted: (p0) {
+            child: CustomTextForm(
+              controller: controller,
+              onFieldSubmitted: (value) {
+                FocusScope.of(context).unfocus();
+                onSubmitted(value);
+              },
+              onChanged: onChanged,
+              text: 'ابحث عن مدينتك',
+              textType: TextInputType.text,
+              iconButton: IconButton(
+                onPressed: () {
                   FocusScope.of(context).unfocus();
-
-                  if (p0.isNotEmpty) {
-                    BlocProvider.of<CityWeatherCubit>(context)
-                        .getCityWeather(cityName: p0.trim());
-                  }
+                  onSubmitted(controller.text);
                 },
-                onChanged: (value) {
-                  widget.onChanged(value);
-                  city = value;
-                },
-                text: 'ابحث عن مدينتك',
-                textType: TextInputType.text,
-                iconButton: IconButton(
-                    onPressed: () {
-                      if (city.isNotEmpty) {
-                        FocusScope.of(context).unfocus();
-                        BlocProvider.of<CityWeatherCubit>(context)
-                            .getCityWeather(cityName: city.trim());
-                      }
-                    },
-                    icon: const Icon(Icons.search)),
+                icon: const Icon(Icons.search),
               ),
             ),
           ),
-          const SizedBox(
-            width: 10,
-          ),
+          const SizedBox(width: 10),
         ],
       ),
     );

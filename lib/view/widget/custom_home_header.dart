@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/widget/custom_back_button.dart';
-import 'package:weatherly/view/search_screen.dart';
+import 'package:weatherly/view/screen/search_screen.dart';
 
 class CustomHeader extends StatelessWidget {
   const CustomHeader({

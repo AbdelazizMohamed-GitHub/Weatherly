@@ -51,8 +51,9 @@ class CustomHourDetails extends StatelessWidget {
                 ),
                 Expanded(
                   child: CustomCachedWeatherImage(
+                    width: 130,
                     imageUrl: weather.hours![index].icon,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
                 ),
                 const SizedBox(

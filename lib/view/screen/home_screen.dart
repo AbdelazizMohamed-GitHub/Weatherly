@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:weatherly/core/service/internet_service.dart';
+import 'package:weatherly/core/service/setuplocator.dart';
 import 'package:weatherly/core/service/weather_service.dart';
-import 'package:weatherly/core/utils/funtion.dart';
 import 'package:weatherly/cubits/current_weather_cubit/current_weather_cubit.dart';
 import 'package:weatherly/cubits/current_weather_cubit/current_weather_state.dart';
 import 'package:weatherly/view/widget/custom_error_widget.dart';
@@ -32,33 +32,34 @@ class HomeScreen extends StatelessWidget {
                           children: [
                             const CustomNoInternetBanner(),
                             Expanded(
-                              child: CustomError(
-                                onPressed: () async {
-                                  LocationPermission? permission;
-                                  if (permission == LocationPermission.denied) {
-                                    permission =
-                                        await Geolocator.requestPermission();
-                                  } else {
-                                    BlocProvider.of<CurrentWeatherCubit>(
-                                      context,
-                                    ).getWeatherForCurrentLocation();
-                                  }
-                                },
-                                text: state.error,
-                              ),
+                              child: state.isOffline
+                                  ? const Center(
+                                      child: Icon(
+                                        Icons.wifi_off,
+                                        size: 56,
+                                      ),
+                                    )
+                                  : CustomError(
+                                      onPressed: () async {
+                                        LocationPermission? permission;
+                                        if (permission ==
+                                            LocationPermission.denied) {
+                                          permission = await Geolocator
+                                              .requestPermission();
+                                        } else {
+                                          BlocProvider.of<CurrentWeatherCubit>(
+                                            context,
+                                          ).getWeatherForCurrentLocation();
+                                        }
+                                      },
+                                      text: state.error,
+                                    ),
                             ),
                           ],
                         )
                       : state is CurrentWeatherSuccess
-                          ? RefreshIndicator(
-                              onRefresh: () {
-                                return BlocProvider.of<CurrentWeatherCubit>(
-                                        context)
-                                    .getWeatherForCurrentLocation();
-                              },
-                              child: CustomSccessBody(
-                                weather: state.weatherEntity,
-                              ),
+                          ? CustomSccessBody(
+                              weather: state.weatherEntity,
                             )
                           : const SizedBox(),
             ),
