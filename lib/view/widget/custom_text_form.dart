@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
 
 class CustomTextForm extends StatelessWidget {
   const CustomTextForm({
@@ -35,7 +35,7 @@ class CustomTextForm extends StatelessWidget {
         hintText: text,
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColor.pColor),
+          borderSide: const BorderSide(color: ApprimaryColor.primaryColor),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
 import 'package:weatherly/cubits/current_weather_cubit/current_weather_cubit.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
@@ -29,7 +29,7 @@ class CustomSccessBody extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             Color.fromARGB(179, 243, 238, 238), // Lighter blue (sky blue)
-            AppColor.sColor, // Darker blue (ocean blue)
+            ApprimaryColor.secoundryColor, // Darker blue (ocean blue)
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -46,11 +46,11 @@ class CustomSccessBody extends StatelessWidget {
             isHome: isHome,
           ),
           Expanded(
-            flex: 2,
+            flex: 4,
             child: CustomSweperList(weather: weather),
           ),
           Expanded(
-            flex: 1,
+            flex: 2,
             child: Container(
               margin: const EdgeInsets.all(20),
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -68,7 +68,7 @@ class CustomSccessBody extends StatelessWidget {
           const SizedBox(
             height: 10,
           ),
-          Expanded(flex: 2, child: CustomHourDetails(weather: weather)),
+          Expanded(flex: 3, child: CustomHourDetails(weather: weather)),
           const SizedBox(
             height: 20,
           ),
@@ -86,10 +86,15 @@ class CustomSccessBody extends StatelessWidget {
       },
       child: LayoutBuilder(
         builder: (context, constraints) {
+          const minContentHeight = 700.0;
+          final height = constraints.maxHeight < minContentHeight
+              ? minContentHeight
+              : constraints.maxHeight;
+
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: SizedBox(
-              height: constraints.maxHeight,
+              height: height,
               width: constraints.maxWidth,
               child: content,
             ),

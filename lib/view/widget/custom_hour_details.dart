@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/widget/custom_cached_weather_image.dart';
 
@@ -37,15 +38,8 @@ class CustomHourDetails extends StatelessWidget {
                 const SizedBox(
                   height: 10,
                 ),
-                Text(
-                  weather.hours![index].time!.substring(11, 16),
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    height: 0,
-                  ),
-                ),
+                Text(weather.hours![index].time!.substring(11, 16),
+                    style: AppStyle.text16BoldBlack),
                 const SizedBox(
                   height: 10,
                 ),
@@ -59,13 +53,8 @@ class CustomHourDetails extends StatelessWidget {
                 const SizedBox(
                   height: 10,
                 ),
-                Text(
-                  '${weather.hours![index].temp}°C',
-                  style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold),
-                ),
+                Text('${weather.hours![index].temp}°C',
+                    style: AppStyle.text20BoldBlack),
               ],
             ),
           );

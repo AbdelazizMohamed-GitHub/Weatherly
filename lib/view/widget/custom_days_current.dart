@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/widget/custom_cached_weather_image.dart';
@@ -15,10 +16,10 @@ class CustomDaysCurrentDay extends StatelessWidget {
     return Container(
       height: 150.0,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-            colors: [AppColor.sColor, AppColor.pColor],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomCenter),
+        gradient: const LinearGradient(colors: [
+          ApprimaryColor.secoundryColor,
+          ApprimaryColor.primaryColor
+        ], begin: Alignment.topLeft, end: Alignment.bottomCenter),
         borderRadius: BorderRadius.circular(32),
         border: Border.all(color: Colors.white, width: 2),
       ),
@@ -36,14 +37,11 @@ class CustomDaysCurrentDay extends StatelessWidget {
             children: [
               Text(
                 '${weather.days![0].avgTemp}°C',
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 26.0),
+                style:AppStyle.text26BoldWhite
               ),
               Text(
                 '${weather.days![0].status}',
-                style: const TextStyle(color: Colors.white, fontSize: 24.0),
+                style: AppStyle.text20BoldWhite,
               )
             ],
           )

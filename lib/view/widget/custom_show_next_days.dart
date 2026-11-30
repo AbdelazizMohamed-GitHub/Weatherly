@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/screen/days_screen.dart';
@@ -25,14 +26,11 @@ class CustomShowNextDays extends StatelessWidget {
               ),
             );
           },
-          child: const Row(
+          child:  Row(
             children: [
               Text(
                 'عرض الايام المتاحة',
-                style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
+                style:AppStyle.text16BoldBlack,
               ),
               SizedBox(
                 width: 5,

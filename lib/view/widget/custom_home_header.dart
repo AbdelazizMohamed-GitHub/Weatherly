@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/widget/custom_back_button.dart';
@@ -33,11 +34,10 @@ class CustomHeader extends StatelessWidget {
           children: [
             Text(
               '${weather.cityName}',
-              style: const TextStyle(fontSize: 22.0),
+              style: AppStyle.text18RegularBlack,
               overflow: TextOverflow.ellipsis,
             ),
-            Text('${weather.avgTemp}°C',
-                style: const TextStyle(fontSize: 18.0)),
+            Text('${weather.avgTemp} °C', style: AppStyle.text18RegularBlack),
           ],
         ),
         const Spacer(

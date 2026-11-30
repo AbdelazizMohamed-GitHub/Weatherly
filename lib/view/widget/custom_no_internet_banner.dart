@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 import 'package:weatherly/cubits/current_weather_cubit/current_weather_cubit.dart';
 
 class CustomNoInternetBanner extends StatefulWidget {
@@ -106,7 +107,7 @@ class _ConnectionBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 message,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style:AppStyle.text14BoldWhite,
               ),
               if (actionLabel != null)
                 TextButton(

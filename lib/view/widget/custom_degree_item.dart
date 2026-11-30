@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 class CustomDegreeItem extends StatelessWidget {
   const CustomDegreeItem({
@@ -21,17 +22,15 @@ class CustomDegreeItem extends StatelessWidget {
           fit: BoxFit.cover,
         ),
         const SizedBox(
-          height: 5,
+          height: 2,
         ),
         Text(
           number,
-          style: const TextStyle(
-              color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+          style: AppStyle.text16BoldBlack,
         ),
         Text(
           title,
-          style: const TextStyle(
-              color: Colors.black, fontSize: 14, fontWeight: FontWeight.w600),
+          style: AppStyle.text14RegularBlack,
         )
       ],
     );

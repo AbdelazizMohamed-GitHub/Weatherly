@@ -6,6 +6,7 @@ class CustomSearchScreenBody extends StatelessWidget {
   const CustomSearchScreenBody({super.key, required this.onCitySelected});
   final Function(String) onCitySelected;
 
+  @override
   build(BuildContext context) {
     return BlocBuilder<CityWeatherCubit, CityWeatherState>(
       builder: (context, state) {

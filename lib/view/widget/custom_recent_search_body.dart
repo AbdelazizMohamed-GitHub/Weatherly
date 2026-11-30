@@ -4,11 +4,10 @@ class CustomRecentSearchBody extends StatelessWidget {
   const CustomRecentSearchBody(
       {super.key,
       required this.recentSearches,
-      required this.onCitySelected,
       required this.removeCity,
       required this.openCity});
   final List<String> recentSearches;
-  final Function(String) onCitySelected;
+
   final Function(String) removeCity;
   final Function(String) openCity;
   @override
@@ -31,7 +30,9 @@ class CustomRecentSearchBody extends StatelessWidget {
             icon: const Icon(Icons.close),
             onPressed: () => removeCity(city),
           ),
-          onTap: () => openCity(city),
+          onTap: () {
+            openCity(city);
+          },
         );
       },
     );

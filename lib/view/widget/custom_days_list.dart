@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/widget/custom_cached_weather_image.dart';
@@ -12,7 +13,7 @@ class CustomDaysList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4),
       decoration: BoxDecoration(
           color: Colors.white, borderRadius: BorderRadius.circular(32)),
       child: ListView.separated(
@@ -22,39 +23,42 @@ class CustomDaysList extends StatelessWidget {
           return const Divider();
         },
         itemBuilder: (BuildContext context, int index) {
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              CustomCachedWeatherImage(
-                imageUrl: weather.days![index + 1].icon,
-                width: 100,
-                height: 100,
-                fit: BoxFit.cover,
-              ),
-              Text(
-                '${weather.days![index + 1].avgTemp}°',
-                style: const TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 28.0),
-              ),
-              Column(
-                children: [
-                  Text(
-                    '${weather.days![index + 1].status}',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                        fontSize: 24.0),
+          return Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CustomCachedWeatherImage(
+                  imageUrl: weather.days![index + 1].icon,
+                  width: 100,
+                  height: 100,
+                  fit: BoxFit.cover,
+                ),
+                Text(
+                  '${weather.days![index + 1].avgTemp}°',
+                  style: AppStyle.text26BoldBlack,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Text(
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          '${weather.days![index + 1].status}',
+                          style: AppStyle.text20BoldBlack),
+                      Text(
+                        '${weather.days![index + 1].date}',
+                        style: AppStyle.text14BoldBlack,
+                      )
+                    ],
                   ),
-                  Text(
-                    '${weather.days![index + 1].date}',
-                    style: const TextStyle(color: Colors.black, fontSize: 14.0),
-                  )
-                ],
-              )
-            ],
+                ),
+              ],
+            ),
           );
         },
       ),

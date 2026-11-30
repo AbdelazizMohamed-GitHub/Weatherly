@@ -1,6 +1,7 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 import 'package:weatherly/model/weather_entity.dart';
 import 'package:weatherly/view/widget/custom_cached_weather_image.dart';
 
@@ -24,7 +25,7 @@ class CustomSweperList extends StatelessWidget {
                 decoration: BoxDecoration(
                     gradient: const LinearGradient(colors: [
                       Colors.white70,
-                      AppColor.pColor,
+                      ApprimaryColor.primaryColor,
                     ], begin: Alignment.topCenter, end: Alignment.center),
                     borderRadius: BorderRadius.circular(12)),
                 child: Column(
@@ -42,17 +43,11 @@ class CustomSweperList extends StatelessWidget {
                     ),
                     Text(
                       '${weather!.days![index].avgTemp}°C',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w600),
+                      style: AppStyle.text20BoldBlack,
                     ),
                     Text(
                       '${weather!.days![index].status}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                      ),
+                      style: AppStyle.text18RegularBlack.copyWith(color: Colors.white)
                     ),
                   ],
                 ),
@@ -64,10 +59,7 @@ class CustomSweperList extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12), color: Colors.white),
               child: Text(
                 '${weather!.days![index].date}',
-                style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600),
+                style: AppStyle.text16BoldBlack,
               ),
             ),
           ],

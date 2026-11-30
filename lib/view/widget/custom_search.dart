@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
 import 'package:weatherly/view/widget/custom_back_button.dart';
 import 'package:weatherly/view/widget/custom_text_form.dart';
 
@@ -19,7 +19,7 @@ class CustomSearch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(bottom: 20, top: 10),
-      color: AppColor.pColor,
+      color: ApprimaryColor.primaryColor,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

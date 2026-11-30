@@ -1,7 +1,7 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
 import 'package:weatherly/core/utils/app_image.dart';
 import 'package:weatherly/view/widget/custom_degree_item.dart';
 
@@ -34,7 +34,7 @@ class CustomLoading extends StatelessWidget {
                             gradient: const LinearGradient(
                                 colors: [
                                   Colors.white70,
-                                  AppColor.pColor,
+                                  ApprimaryColor.primaryColor,
                                 ],
                                 begin: Alignment.topCenter,
                                 end: Alignment.center),
@@ -151,9 +151,9 @@ class CustomLoading extends StatelessWidget {
                           const SizedBox(
                             height: 10,
                           ),
-                         const Text(
+                          const Text(
                             "time",
-                            style:  TextStyle(
+                            style: TextStyle(
                               color: Colors.black,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,

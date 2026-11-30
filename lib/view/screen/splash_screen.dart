@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:weatherly/core/service/app_setting_servise.dart';
 import 'package:weatherly/core/service/setuplocator.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
 
 import 'package:weatherly/core/utils/app_image.dart';
 import 'package:weatherly/view/screen/home_screen.dart';
@@ -25,8 +25,8 @@ class SplashScreen extends StatelessWidget {
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  AppColor.sColor,
-                  AppColor.pColor,
+                  ApprimaryColor.secoundryColor,
+                  ApprimaryColor.primaryColor,
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:weatherly/core/utils/app_color.dart';
+import 'package:weatherly/core/theme/app_color.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 class CustomSplashButton extends StatelessWidget {
   const CustomSplashButton({
@@ -12,13 +13,13 @@ class CustomSplashButton extends StatelessWidget {
     return MaterialButton(
       shape: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       onPressed: onPressed,
-      color: AppColor.pColor,
+      color: ApprimaryColor.primaryColor,
       textColor: Colors.white,
       minWidth: 200,
       height: 50,
-      child: const Text(
+      child:  Text(
         'ابدء التطبيق',
-        style: TextStyle(fontSize: 18),
+        style: AppStyle.text18RegularBlack,
       ),
     );
   }

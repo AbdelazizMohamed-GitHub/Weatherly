@@ -8,8 +8,8 @@ import 'package:weatherly/core/service/weather_service.dart';
 import 'package:weatherly/cubits/city_weather_cubit/city_weather_cubit.dart';
 import 'package:weatherly/view/screen/search_result_screen.dart';
 import 'package:weatherly/view/widget/custom_search.dart';
-import 'package:weatherly/view/widget/customrecentsearchbody.dart';
-import 'package:weatherly/view/widget/customsearchscreenbody.dart';
+import 'package:weatherly/view/widget/custom_recent_search_body.dart';
+import 'package:weatherly/view/widget/custom_search_screen_body.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -105,7 +105,6 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: _query.trim().isEmpty
                       ? CustomRecentSearchBody(
                           recentSearches: _recentSearches,
-                          onCitySelected: _openCity,
                           removeCity: _removeCity,
                           openCity: _openCity)
                       : CustomSearchScreenBody(onCitySelected: _openCity),

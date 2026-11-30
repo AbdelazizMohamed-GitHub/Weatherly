@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weatherly/core/theme/app_style.dart';
 
 class CustomError extends StatelessWidget {
   const CustomError({super.key, required this.onPressed, required this.text});
@@ -16,7 +17,7 @@ class CustomError extends StatelessWidget {
             child: Text(
               textAlign: TextAlign.center,
               text,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              style: AppStyle.text16BoldBlack,
             ),
           )),
           TextButton(
